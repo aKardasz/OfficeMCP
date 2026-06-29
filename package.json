@@ -1,0 +1,47 @@
+{
+  "name": "office-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remote MCP server for Microsoft Graph with delegated OAuth support.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "inspect-token": "tsx scripts/inspect-token.ts",
+    "live-readiness": "tsx scripts/live-readiness.ts",
+    "smoke": "tsx scripts/smoke-test.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "mcp",
+    "microsoft-graph",
+    "oauth",
+    "office365"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@azure/msal-node": "^5.3.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jose": "^6.2.3",
+    "mammoth": "^1.12.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.0.1",
+    "@types/supertest": "^7.2.0",
+    "supertest": "^7.2.2",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}
